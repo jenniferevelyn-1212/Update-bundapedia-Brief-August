@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bundapedia · Agency Content Guide September 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --pk1:#D63A6F;--pk2:#F06292;--pk3:#FCE4EC;--pk4:#FFF5F8;
+  --bl1:#2563EB;--bl2:#60A5FA;--bl3:#DBEAFE;--bl4:#EFF6FF;
+  --pu1:#7C3AED;--pu2:#C4B5FD;--pu3:#EDE9FE;
+  --gn1:#059669;--gn3:#D1FAE5;
+  --or1:#D97706;--or3:#FEF3C7;
+  --te1:#0D9488;--te3:#CCFBF1;
+  --ro1:#E11D48;--ro3:#FFE4E6;
+  --gr9:#111827;--gr7:#374151;--gr5:#6B7280;--gr3:#D1D5DB;--gr1:#F9FAFB;
+  --white:#FFFFFF;--r:14px;--rs:8px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:var(--white);color:var(--gr7);line-height:1.65;font-size:14px;}
+
+/* COVER */
+.cover{min-height:100vh;background:linear-gradient(150deg,#FFF0F5 0%,#EDE9FE 45%,#EFF6FF 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 32px;position:relative;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;pointer-events:none;}
+.blob1{width:520px;height:520px;background:radial-gradient(circle,rgba(214,58,111,.12),transparent 70%);top:-160px;left:-160px;}
+.blob2{width:420px;height:420px;background:radial-gradient(circle,rgba(124,58,237,.12),transparent 70%);bottom:-120px;right:-120px;}
+.blob3{width:300px;height:300px;background:radial-gradient(circle,rgba(37,99,235,.08),transparent 70%);top:20%;right:5%;}
+.cover-eye{display:inline-flex;align-items:center;gap:8px;background:white;border:1.5px solid var(--pk2);border-radius:50px;padding:6px 18px;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--pk1);text-transform:uppercase;margin-bottom:28px;}
+.cover h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(34px,5.5vw,60px);font-weight:800;line-height:1.1;color:var(--gr9);margin-bottom:16px;}
+.cover h1 em{font-style:normal;color:var(--pk1);}
+.cover h1 span{color:var(--pu1);}
+.cover-sub{font-size:15px;color:var(--gr5);max-width:560px;margin:0 auto 36px;}
+.cover-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:40px;}
+.ctag{background:white;border-radius:50px;padding:7px 16px;font-size:12px;font-weight:600;box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.ctag.pk{color:var(--pk1);border:1.5px solid var(--pk2);}
+.ctag.bl{color:var(--bl1);border:1.5px solid var(--bl2);}
+.ctag.pu{color:var(--pu1);border:1.5px solid var(--pu2);}
+.ctag.gn{color:var(--gn1);border:1.5px solid #6EE7B7;}
+.cover-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+.npill{background:white;border-radius:50px;padding:8px 20px;font-size:12px;font-weight:600;color:var(--gr7);text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.07);border:1.5px solid var(--gr3);transition:all .2s;}
+.npill:hover{background:var(--pu3);border-color:var(--pu2);color:var(--pu1);}
+
+/* CHANGE BANNER */
+.change-banner{background:linear-gradient(135deg,#FFF5F8,#EDE9FE);border-top:1px solid var(--pu2);border-bottom:1px solid var(--pu2);padding:22px 0;}
+.change-wrap{max-width:1080px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.change-col{display:flex;gap:14px;align-items:flex-start;}
+.change-badge{flex-shrink:0;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:white;}
+.change-badge.add{background:var(--gn1);}
+.change-badge.del{background:var(--ro1);}
+.change-title{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:3px;}
+.change-title.add{color:var(--gn1);}
+.change-title.del{color:var(--ro1);}
+.change-desc{font-size:12.5px;color:var(--gr7);line-height:1.6;}
+.change-desc strong{color:var(--gr9);}
+
+/* LAYOUT */
+.sec{padding:72px 0;}
+.sec-alt{background:var(--gr1);}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+.divider{height:3px;border:none;background:linear-gradient(90deg,var(--pk2),var(--pu2),var(--bl2));opacity:.25;}
+.eye{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;border-radius:50px;padding:4px 14px;margin-bottom:10px;}
+.eye.pk{color:var(--pk1);background:var(--pk3);}
+.eye.bl{color:var(--bl1);background:var(--bl3);}
+.eye.pu{color:var(--pu1);background:var(--pu3);}
+.eye.gn{color:var(--gn1);background:var(--gn3);}
+.eye.or{color:var(--or1);background:var(--or3);}
+.eye.te{color:var(--te1);background:var(--te3);}
+.eye.ro{color:var(--ro1);background:var(--ro3);}
+.sec-h{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(22px,3vw,32px);font-weight:800;color:var(--gr9);margin-bottom:8px;line-height:1.2;}
+.sec-d{font-size:13px;color:var(--gr5);max-width:640px;margin-bottom:36px;}
+
+/* SCHEDULE GRID */
+.sched{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:20px;}
+.sday{border-radius:var(--r);padding:18px 12px;text-align:center;border:1.5px solid transparent;position:relative;}
+.sday.sun{background:#FFFBEB;border-color:#FCD34D;}
+.sday.mon{background:var(--pk4);border-color:var(--pk2);}
+.sday.tue{background:var(--bl4);border-color:var(--bl2);}
+.sday.wed{background:#FFF5F8;border-color:#F9A8D4;}
+.sday.thu{background:var(--bl4);border-color:var(--bl2);}
+.sday.fri{background:var(--pu3);border-color:var(--pu2);}
+.sday.sat{background:#F0FDF4;border-color:#6EE7B7;}
+.sday.cont::after{content:'ONGOING';position:absolute;top:-8px;right:-6px;background:var(--gr7);color:white;font-size:8px;font-weight:800;padding:2px 7px;border-radius:50px;letter-spacing:.06em;}
+.sday-icon{font-size:22px;margin-bottom:8px;}
+.sday-name{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.sday.sun .sday-name{color:var(--or1);}
+.sday.mon .sday-name,.sday.wed .sday-name{color:var(--pk1);}
+.sday.tue .sday-name,.sday.thu .sday-name{color:var(--bl1);}
+.sday.fri .sday-name{color:var(--pu1);}
+.sday.sat .sday-name{color:var(--gn1);}
+.sday-label{font-size:11px;font-weight:600;color:var(--gr9);margin-bottom:3px;}
+.sday-note{font-size:10px;color:var(--gr5);line-height:1.5;}
+
+.sched-notice{background:white;border-left:4px solid var(--gr7);border-radius:var(--rs);padding:14px 18px;margin-bottom:40px;display:flex;gap:12px;align-items:flex-start;}
+.sched-notice-icon{font-size:20px;flex-shrink:0;}
+.sched-notice p{font-size:12.5px;color:var(--gr7);line-height:1.65;}
+.sched-notice p strong{color:var(--gr9);}
+
+/* CHARTS */
+.chart-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+.cbox{background:white;border-radius:var(--r);padding:28px 24px;border:1px solid var(--gr3);box-shadow:0 2px 16px rgba(0,0,0,.05);}
+.cbox h3{font-size:13px;font-weight:700;color:var(--gr9);margin-bottom:3px;}
+.cbox p{font-size:11px;color:var(--gr5);margin-bottom:18px;}
+.cwrap{height:240px;position:relative;}
+.fit-matrix-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--gr3);}
+.fit-matrix{width:100%;border-collapse:collapse;font-size:11px;font-family:'Poppins',sans-serif;background:white;}
+.fit-matrix th,.fit-matrix td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--gr2);border-right:1px solid var(--gr2);}
+.fit-matrix th:last-child,.fit-matrix td:last-child{border-right:none;}
+.fit-matrix thead th{background:var(--gr9);color:white;font-weight:600;font-size:10px;letter-spacing:.02em;padding:8px 6px;}
+.fit-matrix thead th span{display:block;font-size:9px;color:#D1D5DB;font-weight:400;margin-top:2px;}
+.fit-matrix .fm-corner{background:var(--gr9);color:#9CA3AF;font-size:9px;text-align:left;padding-left:10px;}
+.fit-matrix .fm-persona{text-align:left;padding-left:12px;font-weight:600;font-size:11px;white-space:nowrap;}
+.fit-matrix .fm-persona.pu{background:#F5F3FF;color:#5B21B6;}
+.fit-matrix .fm-persona.pk{background:#FDF2F8;color:#9D174D;}
+.fit-matrix .fm-persona.or{background:#FFFBEB;color:#92400E;}
+.fit-matrix .fm-persona.gn{background:#ECFDF5;color:#065F46;}
+.fit-matrix .fm-persona.bl{background:#EFF6FF;color:#1E40AF;}
+.fit-matrix .fm-hi{background:#ECFDF5;color:#059669;font-size:14px;font-weight:700;}
+.fit-matrix .fm-md{background:#FEF3C7;color:#D97706;font-size:16px;font-weight:700;}
+.fit-matrix .fm-lo{background:#F3F4F6;color:#9CA3AF;font-size:14px;font-weight:700;}
+
+/* PERSONA HERO */
+.persona-hero{background:white;border-radius:var(--r);padding:32px;border:1px solid var(--gr3);margin-bottom:32px;box-shadow:0 2px 16px rgba(0,0,0,.05);}
+.persona-hero-top{display:flex;gap:18px;align-items:flex-start;margin-bottom:20px;}
+.persona-hero-icon{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--pk2),var(--pu2));display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;}
+.persona-hero-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;color:var(--gr9);margin-bottom:6px;}
+.persona-hero-sub{font-size:13px;color:var(--gr5);line-height:1.65;}
+.persona-hero-sub strong{color:var(--gr9);}
+.persona-rule{background:linear-gradient(135deg,#FFF5F8,#EDE9FE);border-radius:var(--rs);padding:16px 20px;font-size:13px;color:var(--gr7);line-height:1.7;border:1px solid var(--pu2);}
+.persona-rule strong{color:var(--pu1);}
+
+/* PERSONA CARDS */
+.persona-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:40px;}
+.p-card{background:white;border-radius:var(--r);border:1px solid var(--gr3);overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.04);transition:box-shadow .25s,transform .25s;}
+.p-card:hover{box-shadow:0 10px 32px rgba(0,0,0,.09);transform:translateY(-3px);}
+.p-head{padding:20px 22px 16px;border-bottom:1px solid var(--gr3);}
+.p-head.pk{background:linear-gradient(135deg,var(--pk3),var(--pk4));}
+.p-head.or{background:linear-gradient(135deg,var(--or3),#FFFBEB);}
+.p-head.bl{background:linear-gradient(135deg,var(--bl3),var(--bl4));}
+.p-head.gn{background:linear-gradient(135deg,var(--gn3),#F0FDF4);}
+.p-head.pu{background:linear-gradient(135deg,var(--pu3),#F5F3FF);}
+.p-emoji{font-size:28px;margin-bottom:8px;}
+.p-num{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.1em;padding:2px 8px;border-radius:50px;background:white;margin-bottom:8px;}
+.p-num.pk{color:var(--pk1);}
+.p-num.or{color:var(--or1);}
+.p-num.bl{color:var(--bl1);}
+.p-num.gn{color:var(--gn1);}
+.p-num.pu{color:var(--pu1);}
+.p-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:var(--gr9);margin-bottom:4px;}
+.p-age{font-size:11px;font-weight:700;color:var(--gr5);letter-spacing:.03em;}
+.p-body{padding:18px 22px;}
+.p-block{margin-bottom:14px;}
+.p-block:last-child{margin-bottom:0;}
+.p-block-lbl{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gr5);margin-bottom:5px;}
+.p-block ul{list-style:none;}
+.p-block ul li{font-size:11.5px;color:var(--gr7);line-height:1.55;padding:2px 0;display:flex;gap:6px;}
+.p-tone{font-size:12px;color:var(--gr7);font-style:italic;line-height:1.6;}
+.p-tone strong{color:var(--gr9);font-style:normal;}
+.p-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.p-tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:50px;background:var(--gr1);color:var(--gr7);border:1px solid var(--gr3);}
+
+/* MATRIX */
+.mtx-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--gr3);box-shadow:0 2px 16px rgba(0,0,0,.05);margin-bottom:24px;}
+table.mtx{width:100%;border-collapse:collapse;background:white;min-width:820px;font-size:11.5px;}
+.mtx thead{background:var(--gr9);color:white;}
+.mtx thead th{padding:12px 14px;font-weight:700;font-size:10.5px;letter-spacing:.05em;text-align:left;text-transform:uppercase;}
+.mtx thead th:first-child{background:#000;}
+.mtx tbody tr{border-bottom:1px solid var(--gr3);}
+.mtx tbody tr:last-child{border-bottom:none;}
+.mtx tbody td{padding:11px 14px;vertical-align:top;line-height:1.55;}
+.mtx tbody td:first-child{font-weight:700;color:var(--gr9);background:var(--gr1);white-space:nowrap;font-size:11px;}
+.mtx-persona-tag{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:50px;margin:1px 2px 1px 0;}
+.mtx-persona-tag.pk{background:var(--pk3);color:var(--pk1);}
+.mtx-persona-tag.or{background:var(--or3);color:var(--or1);}
+.mtx-persona-tag.bl{background:var(--bl3);color:var(--bl1);}
+.mtx-persona-tag.gn{background:var(--gn3);color:var(--gn1);}
+.mtx-persona-tag.pu{background:var(--pu3);color:var(--pu1);}
+
+/* BRIEF EXAMPLES */
+.brief-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:32px;}
+.brief-card{background:white;border-radius:var(--r);border:1px solid var(--gr3);overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.04);transition:box-shadow .2s,transform .2s;}
+.brief-card:hover{box-shadow:0 8px 30px rgba(0,0,0,.09);transform:translateY(-2px);}
+.brief-top{padding:18px 22px 14px;color:white;}
+.brief-top.pk{background:linear-gradient(135deg,var(--pk1),var(--pk2));}
+.brief-top.or{background:linear-gradient(135deg,var(--or1),#F59E0B);}
+.brief-top.bl{background:linear-gradient(135deg,var(--bl1),var(--bl2));}
+.brief-top.gn{background:linear-gradient(135deg,var(--gn1),#10B981);}
+.brief-top.pu{background:linear-gradient(135deg,var(--pu1),#A78BFA);}
+.brief-persona{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.9;margin-bottom:4px;}
+.brief-htitle{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;margin-bottom:6px;line-height:1.3;}
+.brief-slot{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:50px;background:rgba(255,255,255,.22);}
+.brief-body{padding:18px 22px;}
+.brief-row{margin-bottom:12px;}
+.brief-row:last-child{margin-bottom:0;}
+.brief-lbl{font-size:9.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--gr5);margin-bottom:4px;}
+.brief-txt{font-size:12.5px;color:var(--gr7);line-height:1.6;}
+.brief-txt strong{color:var(--gr9);}
+.brief-hookbox{background:var(--gr9);color:white;border-radius:var(--rs);padding:10px 14px;font-size:12.5px;line-height:1.55;font-weight:500;}
+.brief-hookbox em{color:#F9A8D4;font-style:normal;}
+.brief-ctabox{background:var(--gn3);border-left:3px solid var(--gn1);border-radius:var(--rs);padding:10px 14px;font-size:12px;color:var(--gr7);line-height:1.55;}
+.brief-ctabox strong{color:var(--gn1);}
+
+/* CALENDAR */
+.cal-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--gr3);box-shadow:0 2px 16px rgba(0,0,0,.05);}
+table.cal{width:100%;border-collapse:collapse;background:white;min-width:900px;font-size:12.5px;}
+.cal thead{background:linear-gradient(90deg,var(--pk1),var(--pu1));color:white;}
+.cal thead th{padding:13px 14px;font-weight:600;font-size:11px;letter-spacing:.04em;text-align:left;}
+.cal tbody tr{border-bottom:1px solid var(--gr3);transition:background .15s;}
+.cal tbody tr:last-child{border-bottom:none;}
+.cal tbody tr:hover{background:var(--pu3);}
+.cal td{padding:13px 14px;vertical-align:top;}
+.dchip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 12px;border-radius:50px;white-space:nowrap;margin-bottom:3px;}
+.dchip.sun{background:var(--or3);color:#92400E;}
+.dchip.mon{background:var(--pk3);color:var(--pk1);}
+.dchip.tue{background:var(--bl3);color:var(--bl1);}
+.dchip.wed{background:var(--pk3);color:var(--pk1);}
+.dchip.thu{background:var(--bl3);color:var(--bl1);}
+.dchip.fri{background:var(--pu3);color:var(--pu1);}
+.dchip.sat{background:var(--gn3);color:#065F46;}
+.new-badge{display:inline-flex;font-size:9px;font-weight:800;background:var(--pu1);color:white;padding:1px 7px;border-radius:50px;margin-left:4px;vertical-align:middle;}
+.ongoing-badge{display:inline-flex;font-size:9px;font-weight:800;background:var(--gr5);color:white;padding:1px 7px;border-radius:50px;margin-left:4px;vertical-align:middle;}
+.cal-l{font-weight:600;color:var(--gr9);font-size:12px;margin-bottom:2px;}
+.cal-n{font-size:11px;color:var(--gr5);}
+.persona-mini{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:50px;margin:2px 3px 2px 0;}
+.persona-mini.pk{background:var(--pk3);color:var(--pk1);}
+.persona-mini.or{background:var(--or3);color:var(--or1);}
+.persona-mini.bl{background:var(--bl3);color:var(--bl1);}
+.persona-mini.gn{background:var(--gn3);color:var(--gn1);}
+.persona-mini.pu{background:var(--pu3);color:var(--pu1);}
+.persona-mini.gr{background:var(--gr1);color:var(--gr7);border:1px solid var(--gr3);}
+.cal-persona-row{margin-top:6px;line-height:1.9;}
+
+/* DO DON'T */
+.dd-table{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.05);}
+.dd-table thead tr{background:var(--gr9);}
+.dd-table thead th{padding:13px 20px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-align:left;width:50%;}
+.dd-table thead th.doh{color:#6EE7B7;}
+.dd-table thead th.dnt{color:#FCA5A5;}
+.dd-table tbody tr{border-bottom:1px solid var(--gr3);background:white;}
+.dd-table tbody tr:last-child{border-bottom:none;}
+.dd-table tbody tr:hover .dd-do{background:#F0FDF4;}
+.dd-table tbody tr:hover .dd-dn{background:#FFF5F5;}
+.dd-do{padding:13px 20px;font-size:12.5px;color:var(--gr7);border-right:1px solid var(--gr3);vertical-align:top;line-height:1.6;}
+.dd-dn{padding:13px 20px;font-size:12.5px;color:var(--gr7);vertical-align:top;line-height:1.6;}
+.dd-do strong{color:#065F46;}
+.dd-dn strong{color:#991B1B;}
+.dd-topic{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--gr5);margin-bottom:4px;}
+
+/* CONTINUES BOX */
+.cont-box{background:white;border:1px dashed var(--gr3);border-radius:var(--r);padding:22px 26px;margin-top:28px;display:flex;gap:16px;align-items:flex-start;}
+.cont-icon{font-size:26px;flex-shrink:0;}
+.cont-box h4{font-size:13px;font-weight:800;color:var(--gr9);margin-bottom:6px;letter-spacing:.02em;}
+.cont-box p{font-size:12.5px;color:var(--gr7);line-height:1.65;}
+.cont-box p strong{color:var(--gr9);}
+.cont-links{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;}
+.cont-link{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:5px 12px;border-radius:50px;text-decoration:none;background:var(--gr1);color:var(--gr7);border:1px solid var(--gr3);transition:all .15s;}
+.cont-link:hover{background:var(--pk4);border-color:var(--pk2);color:var(--pk1);}
+
+/* PROTIP */
+.protip{background:linear-gradient(135deg,var(--pu3),var(--pk4));border-radius:var(--r);padding:24px 28px;margin-top:36px;border:1px solid var(--pu2);}
+.protip h3{font-size:14px;font-weight:700;color:var(--gr9);margin-bottom:12px;}
+.protip ul{list-style:none;}
+.protip ul li{font-size:13px;color:var(--gr7);padding:5px 0;border-bottom:1px dashed rgba(0,0,0,.08);display:flex;gap:8px;}
+.protip ul li:last-child{border-bottom:none;}
+
+/* FOOTER */
+.footer{background:var(--gr9);color:rgba(255,255,255,.4);padding:40px;text-align:center;font-size:12px;}
+.footer-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:white;margin-bottom:6px;}
+.footer-logo em{color:var(--pk2);font-style:normal;}
+
+@media(max-width:820px){
+  .change-wrap{grid-template-columns:1fr;}
+}
+@media(max-width:720px){
+  .sched{grid-template-columns:repeat(3,1fr);}
+  .persona-hero-top{flex-direction:column;}
+  .sec{padding:48px 0;}
+  .cover{padding:50px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══ -->
+<div class="cover">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="cover-eye">🌷 Agency Content Brief · September 2026</div>
+  <h1><em>Bundapedia</em> by TikTok Shop<br><span>Persona-Led Content Guide</span></h1>
+  <p class="cover-sub">September update. From broad "mom content" to <strong>persona-tailored storytelling</strong>. Every video must serve one clearly defined mom persona so content resonates deeper and drives sharper community engagement.</p>
+  <div class="cover-tags">
+    <span class="ctag pu">🎯 5 Targeted Personas</span>
+    <span class="ctag pk">📊 60:40 Focus (Preparing + Surviving)</span>
+    <span class="ctag bl">📅 Updated Weekly Template</span>
+    <span class="ctag gn">⚡ Refreshed Do &amp; Don't</span>
+  </div>
+  <div class="cover-nav">
+    <a href="#schedule" class="npill">Weekly Schedule</a>
+    <a href="#persona" class="npill">Targeted Personas</a>
+    <a href="#briefs" class="npill">Content Briefs</a>
+    <a href="#calendar" class="npill">Weekly Template</a>
+    <a href="#dodont" class="npill">Do & Don't</a>
+  </div>
+</div>
+
+<!-- ══ SCHEDULE ══ -->
+<section class="sec" id="schedule">
+  <div class="wrap">
+    <div class="eye pk">📋 September 2026 Weekly Slots</div>
+    <h2 class="sec-h">Weekly Content Schedule</h2>
+    <p class="sec-d">Struktur mingguan tetap sama seperti Juli. <strong>Semua slot berjalan lanjut (ongoing)</strong>. Yang baru di September: setiap slot dari Sun ke Sat wajib punya persona target yang jelas sebelum shooting.</p>
+
+    <div class="sched">
+      <div class="sday sun">
+        <div class="sday-icon">🌅</div>
+        <div class="sday-name">Sun</div>
+        <div class="sday-label">TikTok Slide</div>
+        <div class="sday-note">Instagram-style carousel di TikTok. Swipeable, aesthetic.</div>
+      </div>
+      <div class="sday mon">
+        <div class="sday-icon">👩‍💼</div>
+        <div class="sday-name">Mon</div>
+        <div class="sday-label">Mom Educative</div>
+        <div class="sday-note">Parenting tips, mom health. Warm &amp; informative.</div>
+      </div>
+      <div class="sday tue">
+        <div class="sday-icon">🍼</div>
+        <div class="sday-name">Tue</div>
+        <div class="sday-label">Baby Tips &amp; Hacks</div>
+        <div class="sday-note">Baby &amp; parenting hacks, milestone. Practical &amp; scroll-worthy.</div>
+      </div>
+      <div class="sday wed">
+        <div class="sday-icon">🌸</div>
+        <div class="sday-name">Wed</div>
+        <div class="sday-label">#Bundapedia101</div>
+        <div class="sday-note">Weekly series. Street-smarts parenting.</div>
+      </div>
+      <div class="sday thu">
+        <div class="sday-icon">👶</div>
+        <div class="sday-name">Thu</div>
+        <div class="sday-label">Baby Educative</div>
+        <div class="sday-note">Myth-busting, deep dive tumbuh kembang.</div>
+      </div>
+      <div class="sday fri">
+        <div class="sday-icon">💕</div>
+        <div class="sday-name">Fri</div>
+        <div class="sday-label">Mom Relatable</div>
+        <div class="sday-note">Variative: POV, confessions, ekspektasi vs realita.</div>
+      </div>
+      <div class="sday sat">
+        <div class="sday-icon">✨</div>
+        <div class="sday-name">Sat</div>
+        <div class="sday-label">Caption Only</div>
+        <div class="sday-note">Short AI video + clickbait title. Value di caption.</div>
+      </div>
+    </div>
+
+    <div class="sched-notice">
+      <div class="sched-notice-icon">📌</div>
+      <p><strong>All 7 slots require persona targeting.</strong> Sebelum shooting, setiap konten (dari Sun ke Sat) akan di-tag dengan <strong>1 dari 5 persona</strong> sebagai target utama. Kolom persona ada di sheets, <strong>di-fill oleh tim agency (Redi)</strong> saat plan konten, kami di internal review.</p>
+    </div>
+
+    <div class="chart-row single">
+      <div class="cbox">
+        <h3>Persona Coverage Target per Bulan</h3>
+        <p>September fokus utama ke <strong>Preparing Mom &amp; Surviving Mom (60%)</strong>, sisanya <strong>40%</strong> dibagi rata ke Routine, Exploring, &amp; Independent. Prioritas ini bisa berubah setelah lihat performa bulan pertama.</p>
+        <div class="cwrap"><canvas id="cPersona"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ TARGETED PERSONA ══ -->
+<section class="sec sec-alt" id="persona">
+  <div class="wrap">
+    <div class="eye pu">🎯 September Hero Update</div>
+    <h2 class="sec-h">Targeted Persona Framework</h2>
+
+    <div class="persona-hero">
+      <div class="persona-hero-top">
+        <div class="persona-hero-icon">🎯</div>
+        <div>
+          <div class="persona-hero-title">Prinsip Persona-First</div>
+          <div class="persona-hero-sub">Setiap konten di-tag ke <strong>1 dari 5 persona</strong> lewat kolom di sheets, <strong>di-fill oleh tim agency (Redi)</strong> saat plan konten, internal team review. Persona ini menentukan arah pain point, tone, contoh yang dipakai, dan CTA. <strong>Idealnya satu video = satu persona</strong> supaya pesannya fokus.</div>
+        </div>
+      </div>
+      <div class="persona-rule" style="background:linear-gradient(135deg,#FFF7ED,#FEF3C7);border-color:#FCD34D;">
+        <strong style="color:var(--or1);">⭐ Priority reminder:</strong> <strong>Follow &amp; reach tetap KPI utama.</strong> Persona targeting bantu bikin konten lebih tajam, bukan pengganti reach. Kalau ada trend/audio viral yang bisa boost reach, tetap ambil.
+      </div>
+    </div>
+
+    <div class="persona-grid">
+      <!-- 1 Preparing Mom -->
+      <div class="p-card">
+        <div class="p-head pu">
+          <div class="p-emoji">🤰</div>
+          <span class="p-num pu">Persona 01</span>
+          <div class="p-name">Preparing Mom</div>
+          <div class="p-age">Pregnancy / Hamil (Trimester 1–3)</div>
+        </div>
+        <div class="p-body">
+          <div class="p-block">
+            <div class="p-block-lbl">💭 Mindset</div>
+            <p class="p-tone">Excited tapi anxious. Banyak pertanyaan, sedikit pengalaman. Rajin scrolling untuk research everything.</p>
+          </div>
+          <div class="p-block">
+            <div class="p-block-lbl">😣 Pain Points (General)</div>
+            <ul>
+              <li>• Overwhelmed by conflicting pregnancy info</li>
+              <li>• Anxiety soal lahiran &amp; prep list</li>
+              <li>• Body &amp; lifestyle changes selama hamil</li>
+            </ul>
+            <p style="font-size:10.5px;color:var(--gr5);margin-top:6px;font-style:italic;">Pain points akan di-expand seiring insight bulanan.</p>
+          </div>
+          <div class="p-block">
+            <div class="p-block-lbl">🎬 Content Angles</div>
+            <ul>
+              <li>• Realistic hospital bag checklist</li>
+              <li>• "What I wish I knew" before giving birth</li>
+              <li>• Nutrition &amp; prenatal vitamin honest talk</li>
+              <li>• Birth plan &amp; postpartum prep</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Surviving Moms -->
+      <div class="p-card">
+        <div class="p-head pk">
+          <div class="p-emoji">🍼</div>
+          <span class="p-num pk">Persona 02</span>
+          <div class="p-name">Surviving Moms</div>
+          <div class="p-age">Anak Usia 0–3 Bulan (Newborn Phase)</div>
+        </div>
+        <div class="p-body">
+          <div class="p-block">
+            <div class="p-block-lbl">💭 Mindset</div>
+            <p class="p-tone">Fully in survival mode. Sleep-deprived, hormonal, feeling everything at once. Butuh validasi &amp; reassurance.</p>
+          </div>
+          <div class="p-block">
+            <div class="p-block-lbl">😣 Pain Points (General)</div>
+            <ul>
+              <li>• Sleep deprivation &amp; survival mode</li>
+              <li>• Breastfeeding &amp; postpartum recovery</li>
+              <li>• Guilt, hormonal shifts, mental load</li>
+            </ul>
+            <p style="font-size:10.5px;color:var(--gr5);margin-top:6px;font-style:italic;">Pain points akan di-expand seiring insight bulanan.</p>
+          </div>
+          <div class="p-block">
+            <div class="p-block-lbl">🎬 Content Angles</div>
+            <ul>
+              <li>• Realistic newborn survival hacks</li>
+              <li>• ASI booster &amp; pumping tips jujur</li>
+              <li>• "It's okay to not love every minute"</li>
+              <li>• Postpartum recovery honest checklist</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Routine Moms -->
+      <div class="p-card">
+        <div class="p-head or">
+          <div class="p-emoji">☕</div>
+          <span class="p-num or">Persona 03</span>
+          <div class="p-name">Routine Moms</div>
+          <div class="p-age">Anak Usia 3–6 Bulan (Rhythm Building)</div>
+        </div>
+        <div class="p-body">
+          <div class="p-block">
+            <div class="p-block-lbl">💭 Mindset</div>
+            <p class="p-tone">Mulai keluar dari survival mode. Sedang bangun rutinitas: sleep training, feeding schedule, mungkin balik kerja.</p>
+          </div>
+          <div class="p-block">
+            <div class="p-block-lbl">😣 Pain Points (General)</div>
+            <ul>
+              <li>• Sleep &amp; feeding routine building</li>
+              <li>• Balik kerja &amp; working mom transition</li>
+              <li>• Growth spurt, milestone anxiety</li>
+            </ul>
+            <p style="font-size:10.5px;color:var(--gr5);margin-top:6px;font-style:italic;">Pain points akan di-expand seiring insight bulanan.</p>
+          </div>
+          <div class="p-block">
+            <div class="p-block-lbl">🎬 Content Angles</div>
+            <ul>
+              <li>• Realistic sleep routine yang bisa flex</li>
+              <li>• Pumping hacks untuk working moms</li>
+              <li>• Milestone 3–6 bulan yang perlu diperhatikan</li>
+              <li>• Play &amp; stimulation ideas usia ini</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Exploring Mom -->
+      <div class="p-card">
+        <div class="p-head gn">
+          <div class="p-emoji">🥑</div>
+          <span class="p-num gn">Persona 04</span>
+          <div class="p-name">Exploring Mom</div>
+          <div class="p-age">Anak Usia 6–12 Bulan (MPASI &amp; Mobility)</div>
+        </div>
+        <div class="p-body">
+          <div class="p-block">
+            <div class="p-block-lbl">💭 Mindset</div>
+            <p class="p-tone">Adventurous tapi kadang overwhelmed. Excited soal MPASI, tapi panik soal safety &amp; developmental milestones.</p>
+          </div>
+          <div class="p-block">
+            <div class="p-block-lbl">😣 Pain Points (General)</div>
+            <ul>
+              <li>• MPASI overwhelm: texture, jadwal, GTM</li>
+              <li>• Baby proofing &amp; mobility safety</li>
+              <li>• Milestone compare-itis &amp; anxiety</li>
+            </ul>
+            <p style="font-size:10.5px;color:var(--gr5);margin-top:6px;font-style:italic;">Pain points akan di-expand seiring insight bulanan.</p>
+          </div>
+          <div class="p-block">
+            <div class="p-block-lbl">🎬 Content Angles</div>
+            <ul>
+              <li>• MPASI batch cooking &amp; storage hacks</li>
+              <li>• First foods yang paling safe &amp; nutritious</li>
+              <li>• Baby proofing under Rp 500k</li>
+              <li>• Developmental play 6–12 bulan</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Independent Mom -->
+      <div class="p-card">
+        <div class="p-head bl">
+          <div class="p-emoji">🎨</div>
+          <span class="p-num bl">Persona 05</span>
+          <div class="p-name">Independent Mom</div>
+          <div class="p-age">Anak Usia 12–36 Bulan+ (Toddlerhood)</div>
+        </div>
+        <div class="p-body">
+          <div class="p-block">
+            <div class="p-block-lbl">💭 Mindset</div>
+            <p class="p-tone">Lebih confident tapi lebih exhausted. Menghadapi tantrum, picky eating, dan mulai belajar "let go". Butuh humor &amp; support.</p>
+          </div>
+          <div class="p-block">
+            <div class="p-block-lbl">😣 Pain Points (General)</div>
+            <ul>
+              <li>• Tantrum &amp; emotional regulation</li>
+              <li>• Picky eating &amp; potty training</li>
+              <li>• Screen time, activities &amp; discipline</li>
+            </ul>
+            <p style="font-size:10.5px;color:var(--gr5);margin-top:6px;font-style:italic;">Pain points akan di-expand seiring insight bulanan.</p>
+          </div>
+          <div class="p-block">
+            <div class="p-block-lbl">🎬 Content Angles</div>
+            <ul>
+              <li>• Tantrum management yang realistis (bukan Pinterest)</li>
+              <li>• Picky eater: sneaky nutrition hacks</li>
+              <li>• Potty training real timeline &amp; product recs</li>
+              <li>• Toddler activities murah anti bosan</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ BRIEF EXAMPLES ══ -->
+<section class="sec sec-alt" id="briefs">
+  <div class="wrap">
+    <div class="eye pk">🎬 Persona-Tailored Content Briefs</div>
+    <h2 class="sec-h">Content Brief Examples per Persona</h2>
+    <p class="sec-d">Setiap contoh menunjukkan gimana <strong>1 topik yang sama bisa berbeda hook, tone, dan CTA</strong> tergantung persona-nya. Ini template yang bisa langsung dipakai agency saat brief talent.</p>
+
+    <div class="brief-grid">
+
+      <!-- BRIEF 01 · Preparing Mom -->
+      <div class="brief-card">
+        <div class="brief-top pu">
+          <div class="brief-persona">🤰 Persona 01 · Preparing Mom (Hamil)</div>
+          <div class="brief-htitle">Hospital Bag yang Realistis</div>
+          <span class="brief-slot">🌅 Sun · TikTok Slide</span>
+        </div>
+        <div class="brief-body">
+          <div class="brief-row">
+            <div class="brief-lbl">🎯 Target Persona</div>
+            <div class="brief-txt">Yang lagi panik packing tas rumah sakit dan mikir "beneran perlu semua ini nggak?"</div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">🎣 Hook (Slide 1)</div>
+            <div class="brief-hookbox">Pack hospital bag pakai list Pinterest? <em>Ini yang beneran kepake, dari 1000 Bunda yang udah lahiran.</em></div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">📌 Content Direction</div>
+            <div class="brief-txt">7 slide carousel. Slide 2–6: <strong>1 item per slide</strong> dengan penjelasan singkat kenapa vital. Slide 7: "Yang di Pinterest tapi nggak kepake" list. <strong>Tone: reassuring, "kamu nggak perlu semuanya kok"</strong>.</div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">🎨 Visual</div>
+            <div class="brief-txt">Flat lay aesthetic, warm tone, pastel. Item foto dari atas dengan label caption jelas.</div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">💬 CTA</div>
+            <div class="brief-ctabox"><strong>"Trimester berapa Bunda sekarang?"</strong> Drop di komentar, biar aku bisa bikin content lebih spesifik!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRIEF 02 · Surviving Moms -->
+      <div class="brief-card">
+        <div class="brief-top pk">
+          <div class="brief-persona">🍼 Persona 02 · Surviving Moms (0–3M)</div>
+          <div class="brief-htitle">3 Kalimat yang Bunda Baru Butuh Dengar Malam Ini</div>
+          <span class="brief-slot">💼 Mon · Mom Educative</span>
+        </div>
+        <div class="brief-body">
+          <div class="brief-row">
+            <div class="brief-lbl">🎯 Target Persona</div>
+            <div class="brief-txt">Yang lagi cluster feeding, sleep deprived, dan mungkin nangis diam-diam. Butuh validasi bukan tips.</div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">🎣 Hook</div>
+            <div class="brief-hookbox">Untuk Bunda yang malam ini <strong>menyusui sambil nahan nangis</strong>, pause dulu. <em>Tonton ini sampai habis.</em></div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">📌 Content Direction</div>
+            <div class="brief-txt">Talking head, minimal edit. 60–75 detik. Tone: warm, unhurried, seperti sahabat yang meluk. <strong>Zero tips, pure validation:</strong> (1) "Kamu bukan ibu yang buruk kalau nggak enjoy setiap momen." (2) "Bayi kamu nangis bukan berarti kamu gagal." (3) "Kamu boleh nggak bahagia hari ini, masih tetap Ibu yang baik."</div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">🎨 Visual</div>
+            <div class="brief-txt">Soft light, natural setup di kamar. Talent bisa pakai daster, no makeup, rambut ala kadarnya. <strong>Raw = authentic.</strong></div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">💬 CTA</div>
+            <div class="brief-ctabox">Tag Bunda yang butuh dengar ini malam ini 🤍</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRIEF 03 · Routine Moms -->
+      <div class="brief-card">
+        <div class="brief-top or">
+          <div class="brief-persona">☕ Persona 03 · Routine Moms (3–6M)</div>
+          <div class="brief-htitle">Pumping Setup Working Mom yang Anti Ribet</div>
+          <span class="brief-slot">🍼 Tue · Baby Tips &amp; Hacks</span>
+        </div>
+        <div class="brief-body">
+          <div class="brief-row">
+            <div class="brief-lbl">🎯 Target Persona</div>
+            <div class="brief-txt">Yang baru balik kerja dan lagi bangun rutinitas pumping-storage-feeding yang efisien.</div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">🎣 Hook</div>
+            <div class="brief-hookbox">Working mom, pumping 3x sehari tapi <strong>ASI kamu boros terbuang</strong>? Ini setup 5 langkah yang bikin nggak nyesel.</div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">📌 Content Direction</div>
+            <div class="brief-txt">Demo + VO. 60–75 detik. <strong>5 langkah step-by-step:</strong> (1) Pumping schedule realistis, (2) Storage bag labeling trick, (3) First-in-first-out rotation, (4) Thawing hack, (5) Bottle warming shortcut. Praktis, bukan preachy.</div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">🎨 Visual</div>
+            <div class="brief-txt">Kitchen + pumping area shots. Fast cut edit dengan angka overlay. Bright, clean, "efisien" vibe.</div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">💬 CTA</div>
+            <div class="brief-ctabox"><strong>Langkah mana yang paling game-changer buat kamu?</strong> Drop nomornya di komentar 👇</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRIEF 04 · Exploring Mom -->
+      <div class="brief-card">
+        <div class="brief-top gn">
+          <div class="brief-persona">🥑 Persona 04 · Exploring Mom (6–12M)</div>
+          <div class="brief-htitle">5 First Foods MPASI yang Bunda Sering Salah Kaprah</div>
+          <span class="brief-slot">👶 Thu · Baby Educative</span>
+        </div>
+        <div class="brief-body">
+          <div class="brief-row">
+            <div class="brief-lbl">🎯 Target Persona</div>
+            <div class="brief-txt">Bunda baru mulai MPASI (usia bayi 6–8 bulan), overwhelmed dengan info di Google &amp; group WhatsApp yang saling bertentangan.</div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">🎣 Hook</div>
+            <div class="brief-hookbox">Bunda kasih pisang di MPASI pertama? <em>Menurut dokter anak, ini yang sebenarnya harus jadi first food.</em></div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">📌 Content Direction</div>
+            <div class="brief-txt">Myth vs Fact format. 60–90 detik. <strong>5 mitos:</strong> (1) "Pisang harus jadi first food" (myth), (2) "Nggak boleh kasih telur sebelum 1 tahun" (myth), (3) Garam &amp; gula (fact), (4) "Nasi tim harus lembut sekali" (myth), (5) "MPASI harus 3x sehari dari awal" (myth). Sumber: WHO &amp; IDAI.</div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">🎨 Visual</div>
+            <div class="brief-txt">Split screen: "Yang sering dipercaya" vs "Yang benar". Ikon food emoji, warna hijau muda (safe) &amp; merah (avoid).</div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">💬 CTA</div>
+            <div class="brief-ctabox">Mitos MPASI mana yang paling bikin kamu ragu? <strong>Kasih emoji nomornya di komentar</strong> 🍎</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRIEF 05 · Independent Mom -->
+      <div class="brief-card">
+        <div class="brief-top bl">
+          <div class="brief-persona">🎨 Persona 05 · Independent Mom (12–36M+)</div>
+          <div class="brief-htitle">"Anakku Tantrum di Mall: Ini yang Aku Lakukan"</div>
+          <span class="brief-slot">✨ Sat · Caption Only</span>
+        </div>
+        <div class="brief-body">
+          <div class="brief-row">
+            <div class="brief-lbl">🎯 Target Persona</div>
+            <div class="brief-txt">Yang lagi menghadapi fase tantrum di public place, malu &amp; frustated tapi butuh guidance real.</div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">🎣 Hook Judul (Clickbait)</div>
+            <div class="brief-hookbox">Anakku tantrum di mall. Semua orang liatin. <em>Aku nggak marah, nggak angkat. Aku cuma lakuin 1 hal ini.</em></div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">📌 Content Direction</div>
+            <div class="brief-txt">Short AI video / raw clip: talent duduk santai di lantai mall sambil anak nangis di sebelahnya. <strong>Value ada di caption panjang.</strong> 3-step tantrum protocol dari psikolog anak (validate emotion → co-regulate → problem solve setelah tenang).</div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">🎨 Visual</div>
+            <div class="brief-txt">15–25 detik. Wide shot mall corner. Talent calm, no dialogue. Text overlay minimal: "Baca caption ⬇️"</div>
+          </div>
+          <div class="brief-row">
+            <div class="brief-lbl">💬 CTA</div>
+            <div class="brief-ctabox"><strong>"Yang udah baca caption, komen ✅"</strong> dan share pengalaman tantrum kamu paling epic dimana?</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRIEF 06 removed to reduce repetition (persona rotation table was redundant with 5 persona briefs above) -->
+
+    </div>
+
+    <div class="protip">
+      <h3>📝 Checklist Agency per Video</h3>
+      <ul>
+        <li>🎯 <strong>Isi kolom persona di sheets</strong>: tag 1 dari 5 persona untuk tiap slot saat plan konten. Internal team akan review.</li>
+        <li>🎣 <strong>Hook</strong> harus terasa <em>"buat aku"</em> untuk persona target dalam 3 detik pertama.</li>
+        <li>🗣 <strong>Language &amp; contoh</strong> sesuai tahap persona (jangan bahas tantrum di konten Preparing Mom).</li>
+        <li>💬 <strong>CTA persona-specific</strong>: pertanyaan yang natural dijawab persona itu.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ CALENDAR ══ -->
+<section class="sec" id="calendar">
+  <div class="wrap">
+    <div class="eye bl">📅 Content Calendar</div>
+    <h2 class="sec-h">Weekly Template · September 2026</h2>
+    <p class="sec-d">Update utama: tambahan kolom <strong>Target Persona</strong>. Semua 7 slot (Sun–Sat) berjalan lanjut (ongoing) dari Juli. Persona targeting wajib di semuanya. <strong>September fokus 60% ke Preparing &amp; Surviving Mom</strong>, sisanya rotasi ke 3 persona lain.</p>
+
+    <div class="cal-wrap">
+      <table class="cal">
+        <thead>
+          <tr>
+            <th style="width:110px;">Day</th>
+            <th>Content Pillar</th>
+            <th>Format</th>
+            <th style="width:200px;">Target Persona (Primary)</th>
+            <th>Comment CTA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="dchip sun">🌅 Sun</span></td>
+            <td><div class="cal-l">TikTok Slide</div><div class="cal-n">Carousel visual-first</div></td>
+            <td>Swipeable slides, aesthetic layout. 3–7 slides per post.</td>
+            <td><div class="cal-persona-row">
+              <span class="persona-mini pu">🤰 Preparing</span>
+              <span class="persona-mini gn">🥑 Exploring</span>
+              <span class="persona-mini bl">🎨 Independent</span>
+            </div></td>
+            <td>"Slide mana yang paling relate? Drop nomor slide-nya 👇"</td>
+          </tr>
+          <tr>
+            <td><span class="dchip mon">💼 Mon</span></td>
+            <td><div class="cal-l">Mom Educative</div><div class="cal-n">Parenting tips, mom health</div></td>
+            <td>Talking head atau VO + text overlay. 45–90 detik.</td>
+            <td><div class="cal-persona-row">
+              <span class="persona-mini pu">🤰 Preparing</span>
+              <span class="persona-mini pk">🍼 Surviving</span>
+              <span class="persona-mini or">☕ Routine</span>
+              <span class="persona-mini bl">🎨 Independent</span>
+            </div></td>
+            <td>Persona-specific, misal "Trimester berapa Bunda sekarang?"</td>
+          </tr>
+          <tr>
+            <td><span class="dchip tue">🍼 Tue</span></td>
+            <td><div class="cal-l">Baby Tips &amp; Hacks</div><div class="cal-n">Baby &amp; parenting hacks, milestone</div></td>
+            <td>Demo / visual + penjelasan. 45–75 detik.</td>
+            <td><div class="cal-persona-row">
+              <span class="persona-mini pk">🍼 Surviving</span>
+              <span class="persona-mini or">☕ Routine</span>
+              <span class="persona-mini gn">🥑 Exploring</span>
+            </div></td>
+            <td>"Baby kamu umur berapa? Drop di bawah 🍼"</td>
+          </tr>
+          <tr>
+            <td><span class="dchip wed">🌸 Wed</span></td>
+            <td><div class="cal-l">#Bundapedia101</div><div class="cal-n">Weekly series, Juli playbook</div></td>
+            <td>On-cam atau VO + B-roll. 60–90 detik. Album-stackable.</td>
+            <td><div class="cal-persona-row">
+              <span class="persona-mini pk">🍼 Surviving</span>
+              <span class="persona-mini or">☕ Routine</span>
+              <span class="persona-mini gn">🥑 Exploring</span>
+              <span class="persona-mini bl">🎨 Independent</span>
+            </div></td>
+            <td>"Punya pengalaman serupa? Spill di bawah! 💕"</td>
+          </tr>
+          <tr>
+            <td><span class="dchip thu">👶 Thu</span></td>
+            <td><div class="cal-l">Baby Educative</div><div class="cal-n">Myth-busting, deep dive</div></td>
+            <td>Comparison / myth format. 60–90 detik.</td>
+            <td><div class="cal-persona-row">
+              <span class="persona-mini pk">🍼 Surviving</span>
+              <span class="persona-mini or">☕ Routine</span>
+              <span class="persona-mini gn">🥑 Exploring</span>
+              <span class="persona-mini bl">🎨 Independent</span>
+            </div></td>
+            <td>"Masih percaya mitos ini? Drop 🙋‍♀️ kalau iya!"</td>
+          </tr>
+          <tr>
+            <td><span class="dchip fri">💕 Fri</span></td>
+            <td><div class="cal-l">Mom Relatable</div><div class="cal-n">Variative format, Juli playbook</div></td>
+            <td>POV / Confessions / Rant / Vs / Text card.</td>
+            <td><div class="cal-persona-row">
+              <span class="persona-mini pu">🤰 Preparing</span>
+              <span class="persona-mini pk">🍼 Surviving</span>
+              <span class="persona-mini or">☕ Routine</span>
+              <span class="persona-mini gn">🥑 Exploring</span>
+              <span class="persona-mini bl">🎨 Independent</span>
+            </div></td>
+            <td>Sesuaikan dengan format: "Tag yang relate" atau drop di bawah</td>
+          </tr>
+          <tr>
+            <td><span class="dchip sat">✨ Sat</span></td>
+            <td><div class="cal-l">Caption Only</div><div class="cal-n">Short AI video + clickbait</div></td>
+            <td>Short video (15–30 detik). Judul clickbait. Value di caption.</td>
+            <td><div class="cal-persona-row">
+              <span class="persona-mini pu">🤰 Preparing</span>
+              <span class="persona-mini pk">🍼 Surviving</span>
+              <span class="persona-mini gn">🥑 Exploring</span>
+              <span class="persona-mini bl">🎨 Independent</span>
+            </div></td>
+            <td>"Udah baca caption-nya? Drop ✅ + pendapat kamu 👇"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ DO DON'T ══ -->
+<section class="sec sec-alt" id="dodont">
+  <div class="wrap">
+    <div class="eye pk">⚡ Quick Reference</div>
+    <h2 class="sec-h">Do &amp; Don't · September Edition</h2>
+    <p class="sec-d">Ringkas: 5 poin utama persona-first untuk September. Do/Don't dari Juli tetap berlaku sebagai baseline.</p>
+
+    <div style="overflow-x:auto;border-radius:var(--r);">
+    <table class="dd-table">
+      <thead>
+        <tr>
+          <th class="doh">✅ DO</th>
+          <th class="dnt">❌ DON'T</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="dd-do">
+            <span class="dd-topic">Persona Targeting</span>
+            <strong>Isi kolom persona di sheets</strong> untuk tiap slot saat plan konten: pilih 1 dari 5 persona. Internal team review sebelum shoot.
+          </td>
+          <td class="dd-dn">
+            <span class="dd-topic">Persona Targeting</span>
+            Jangan lewatin kolom persona di sheets. Kalau ragu antara 2 persona, pilih yang <strong>paling dominan</strong>, jangan tag "semua Bunda".
+          </td>
+        </tr>
+        <tr>
+          <td class="dd-do">
+            <span class="dd-topic">Hook &amp; Framing (Suggestion)</span>
+            Konten &amp; pilihan kata sebaiknya <strong>terasa "buat aku"</strong> untuk persona target — nggak wajib menyebut label persona secara eksplisit, cukup gambarkan situasi &amp; pain point yang dia alami. Framing bebas, pilih yang paling natural untuk topik &amp; audio.
+          </td>
+          <td class="dd-dn">
+            <span class="dd-topic">Hook &amp; Framing</span>
+            Jangan bikin hook yang terlalu <strong>generic tanpa hook value</strong>. Apapun framing-nya (persona-first atau universal), pastikan 3 detik pertama punya tarikan yang kuat.
+          </td>
+        </tr>
+        <tr>
+          <td class="dd-do">
+            <span class="dd-topic">Language &amp; Contoh</span>
+            Istilah &amp; contoh sesuai tahap persona. <strong>MPASI = Exploring · Sleep training = Routine · Tantrum = Independent.</strong>
+          </td>
+          <td class="dd-dn">
+            <span class="dd-topic">Language &amp; Contoh</span>
+            Jangan bahas <strong>tantrum di konten Preparing Mom</strong>. Belum di fase itu, langsung skip.
+          </td>
+        </tr>
+        <tr>
+          <td class="dd-do">
+            <span class="dd-topic">CTA Persona-Specific</span>
+            CTA yang natural dijawab persona target, misal <strong>"Trimester berapa Bunda?"</strong> untuk Preparing.
+          </td>
+          <td class="dd-dn">
+            <span class="dd-topic">CTA Persona-Specific</span>
+            Jangan pakai <strong>"Comment kalau setuju"</strong>. CTA persona-specific hasilnya jauh lebih dalam.
+          </td>
+        </tr>
+        <tr>
+          <td class="dd-do">
+            <span class="dd-topic">Reach = Priority Utama</span>
+            <strong>Follow &amp; reach tetap KPI #1.</strong> Kalau ada trend/audio viral yang bisa boost reach, tetap ambil. Persona jadi filter untuk hook &amp; caption.
+          </td>
+          <td class="dd-dn">
+            <span class="dd-topic">Reach = Priority Utama</span>
+            Jangan sacrifice reach demi persona yang terlalu niche. Persona itu <strong>soft filter</strong>, bukan hard blocker.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="protip" style="margin-top:36px;">
+      <h3>🎯 Ringkasan untuk Creator Agency</h3>
+      <ul>
+        <li>⭐ <strong>Follow &amp; reach tetap KPI #1</strong>: persona bantu perkuat hook &amp; CTA, bukan menggantikan reach.</li>
+        <li>🎯 <strong>Agency (Redi) yang isi kolom persona di sheets</strong> saat plan konten: pilih 1 dari 5 persona per slot, internal review.</li>
+        <li>♻️ <strong>Konsep &amp; format dari Juli lanjut</strong>. September hanya menambahkan lapisan persona targeting.</li>
+        <li>💬 <strong>Kalau persona-nya masih ambigu</strong>: DM Jennifer dulu sebelum shooting.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<div class="footer">
+  <div class="footer-logo">🌷 <em>Bundapedia</em> by TikTok Shop</div>
+  <strong>Jennifer Evelyn</strong> · Content Strategy &amp; Digital Marketing<br>
+  @bundapedia.tiktokshop · September 2026
+</div>
+
+<script>
+new Chart(document.getElementById('cPersona'),{
+  type:'doughnut',
+  data:{
+    labels:['🤰 Preparing Mom (Hamil) · 30%','🍼 Surviving Moms (0–3M) · 30%','☕ Routine Moms (3–6M) · 13%','🥑 Exploring Mom (6–12M) · 13%','🎨 Independent Mom (12–36M+) · 14%'],
+    datasets:[{
+      data:[30,30,13,13,14],
+      backgroundColor:['#7C3AED','#D63A6F','#D97706','#059669','#2563EB'],
+      borderColor:'#fff',borderWidth:3
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,cutout:'55%',
+    plugins:{
+      legend:{position:'bottom',labels:{font:{family:'Poppins',size:10.5},padding:8,boxWidth:12}},
+      title:{display:true,text:'Focus 60% Preparing + Surviving · 40% others',font:{family:'Poppins',size:10,weight:'normal'},color:'#6B7280',padding:{bottom:6}},
+      tooltip:{callbacks:{label:ctx=>ctx.label+': '+ctx.parsed+'%'}}
+    }
+  }
+});
+</script>
+</body>
+</html>
